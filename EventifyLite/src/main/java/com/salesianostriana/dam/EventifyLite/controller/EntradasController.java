@@ -3,6 +3,7 @@ package com.salesianostriana.dam.EventifyLite.controller;
 import com.salesianostriana.dam.EventifyLite.dto.CreateEntradaRequest;
 import com.salesianostriana.dam.EventifyLite.model.Entrada;
 import com.salesianostriana.dam.EventifyLite.service.EntradaService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.query.Page;
 import org.springframework.stereotype.Controller;
@@ -16,7 +17,7 @@ public class EntradasController {
     private final EntradaService entradaService;
 
     @PostMapping("/entradas")
-    public Entrada crearEntrada(CreateEntradaRequest createEntradaRequest){
+    public Entrada crearEntrada(@Valid  CreateEntradaRequest createEntradaRequest){
         return entradaService.crearEntrada(createEntradaRequest);
     }
 
@@ -25,8 +26,8 @@ public class EntradasController {
         return entradaService.cancelaerEntrada(id);
     }
 
-    @GetMapping("/eventos/{id}/entradas")
-    public Page mostrarEntrada(@PathVariable Long id){
-
-    }
+//    @GetMapping("/eventos/{id}/entradas")
+//    public Page mostrarEntrada(@PathVariable Long id){
+//
+//    }
 }
