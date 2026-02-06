@@ -8,11 +8,11 @@ import java.time.LocalDate;
 
 public record CreateEntradaRequest(
         LocalDate fechaCompra,
-        @NotNull
+        @NotNull(message = "No puede ser nulo, asi que ya lo vas cambiando maquina")
         Estado estado,
-        @NotNull
+        @NotNull(message = "No puede ser nulo, asi que ya lo vas cambiando maquina")
         Long eventoId,
-        @NotNull
+        @NotNull(message = "No puede ser nulo, asi que ya lo vas cambiando maquina")
         Long asistenteId
 ) {
 }

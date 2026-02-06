@@ -13,9 +13,9 @@ public record EntradaDto(
         LocalDate fechaCompra,
         @NotBlank
         Estado estado,
-        @NotEmpty
+        @NotEmpty(message = "No puede estar vacio")
         eventoSimple evento,
-        @NotEmpty
+        @NotEmpty(message = "No puede estar vacio")
         asistentemple asistente
 ) {
     public record eventoSimple(
